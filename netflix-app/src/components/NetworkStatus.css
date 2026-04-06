@@ -1,0 +1,31 @@
+.network-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  border-bottom: 3px solid #000;
+  animation: slideDown 0.3s ease-out;
+}
+
+.network-offline {
+  background: #ff3333;
+}
+
+.network-online {
+  background: #39ff14;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}

@@ -1,0 +1,66 @@
+.hero-container {
+  position: relative;
+  height: 80vh;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  filter: grayscale(20%);
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg-color) 0%, rgba(3,3,3,0.8) 40%, rgba(3,3,3,0) 100%),
+              linear-gradient(0deg, var(--bg-color) 0%, transparent 20%);
+}
+
+.hero-content {
+  padding: 0 4rem;
+  max-width: 60%;
+}
+
+.hero-title {
+  margin-bottom: 1rem;
+}
+
+.hero-kicker {
+  color: #c4ff00;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-desc {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 80%;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-skeleton {
+  height: 80vh;
+  background: var(--card-bg);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}

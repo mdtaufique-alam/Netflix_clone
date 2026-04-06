@@ -1,0 +1,62 @@
+.content-card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--transition-spring), box-shadow var(--transition-smooth);
+}
+
+.content-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(255, 0, 46, 0.2);
+  z-index: 10;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.content-card:hover .card-img {
+  transform: scale(1.1);
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(0deg, var(--bg-color) 0%, transparent 100%);
+  transform: translateY(100%);
+  transition: transform var(--transition-spring);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.content-card:hover .card-overlay {
+  transform: translateY(0);
+}
+
+.card-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.card-actions .icon-btn {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-actions .icon-btn:hover {
+  background: var(--accent-red);
+  color: white;
+}

@@ -1,0 +1,217 @@
+/* Brutalist & High Contrast Modal Styling */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: overlayFadeIn 0.28s ease-out forwards;
+}
+
+.modal-overlay.closing {
+  animation: overlayFadeOut 0.24s ease-in forwards;
+}
+
+.modal-content.brutalist-box {
+  background: #0f0f0f;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 2px solid #333;
+  box-shadow: 16px 16px 0px rgba(196, 255, 0, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: modalEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-content.closing {
+  animation: modalExit 0.22s ease-in forwards;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  background: #000;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: #c4ff00;
+  color: #000;
+  border-color: #c4ff00;
+  transform: rotate(90deg);
+}
+
+.modal-hero {
+  position: relative;
+  height: 400px;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 2px solid #333;
+}
+
+.modal-backdrop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0f0f0f 0%, transparent 100%);
+}
+
+.modal-hero-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2rem;
+  width: 100%;
+}
+
+.brutal-title {
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 4px 4px 0 #000;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.modal-details {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.meta-bar {
+  display: flex;
+  gap: 1rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.badge-acid {
+  background: #c4ff00;
+  color: #000;
+  padding: 0.25rem 0.75rem;
+}
+
+.badge-dark {
+  background: #222;
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+}
+
+.badge-outline {
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 0.25rem 0.75rem;
+}
+
+.modal-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ccc;
+  max-width: 650px;
+}
+
+.modal-feedback {
+  color: #c4ff00;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-acid {
+  background: #c4ff00;
+  color: #000;
+  border: 2px solid #c4ff00;
+}
+
+.btn-acid:hover {
+  background: #000;
+  color: #c4ff00;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #555;
+}
+
+.btn-outline:hover, .btn-outline.is-active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.large-btn {
+  padding: 1rem 2rem;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+}
